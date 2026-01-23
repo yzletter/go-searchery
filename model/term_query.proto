@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package model;
+
+option go_package = ".;model";
+
+import "document.proto";
+
+message TermQuery {
+  Keyword Keyword = 1;   // Keyword 类型引用自 document.proto
+  repeated TermQuery Must = 2;
+  repeated TermQuery Should = 3;
+}
+
+// protoc --go_out=./model --proto_path=./model term_query.proto
