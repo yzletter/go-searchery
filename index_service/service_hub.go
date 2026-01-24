@@ -27,6 +27,7 @@ type ServiceHub struct {
 	client             *etcdv3.Client
 	heartbeatFrequency int64
 	loadBalancer       LoadBalancer
+	watched            sync.Map
 }
 
 var (
@@ -38,7 +39,7 @@ var (
 //
 // etcdServers etcd 监听的地址
 //
-// heartbeatFrequency 心跳上报周期, 单位为秒
+// heartbeatFrequency etcd 心跳上报周期, 单位为秒
 func GetServiceHub(etcdServers []string, heartbeatFrequency int64) *ServiceHub {
 	hubOnce.Do(func() {
 		client, err := etcdv3.New(etcdv3.Config{Endpoints: etcdServers, DialTimeout: 3 * time.Second})
