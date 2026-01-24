@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.11
 // 	protoc        v6.33.2
-// source: term_query.proto
+// source: model/term_query.proto
 
 package model
 
@@ -32,7 +32,7 @@ type TermQuery struct {
 
 func (x *TermQuery) Reset() {
 	*x = TermQuery{}
-	mi := &file_term_query_proto_msgTypes[0]
+	mi := &file_model_term_query_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -44,7 +44,7 @@ func (x *TermQuery) String() string {
 func (*TermQuery) ProtoMessage() {}
 
 func (x *TermQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_term_query_proto_msgTypes[0]
+	mi := &file_model_term_query_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -57,7 +57,7 @@ func (x *TermQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TermQuery.ProtoReflect.Descriptor instead.
 func (*TermQuery) Descriptor() ([]byte, []int) {
-	return file_term_query_proto_rawDescGZIP(), []int{0}
+	return file_model_term_query_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *TermQuery) GetKeyword() *Keyword {
@@ -81,34 +81,34 @@ func (x *TermQuery) GetShould() []*TermQuery {
 	return nil
 }
 
-var File_term_query_proto protoreflect.FileDescriptor
+var File_model_term_query_proto protoreflect.FileDescriptor
 
-const file_term_query_proto_rawDesc = "" +
+const file_model_term_query_proto_rawDesc = "" +
 	"\n" +
-	"\x10term_query.proto\x12\x05model\x1a\x0edocument.proto\"\x85\x01\n" +
+	"\x16model/term_query.proto\x12\x05model\x1a\x14model/document.proto\"\x85\x01\n" +
 	"\tTermQuery\x12(\n" +
 	"\aKeyword\x18\x01 \x01(\v2\x0e.model.KeywordR\aKeyword\x12$\n" +
 	"\x04Must\x18\x02 \x03(\v2\x10.model.TermQueryR\x04Must\x12(\n" +
-	"\x06Should\x18\x03 \x03(\v2\x10.model.TermQueryR\x06ShouldB\tZ\a.;modelb\x06proto3"
+	"\x06Should\x18\x03 \x03(\v2\x10.model.TermQueryR\x06ShouldB.Z,github.com/yzletter/go-searchery/model;modelb\x06proto3"
 
 var (
-	file_term_query_proto_rawDescOnce sync.Once
-	file_term_query_proto_rawDescData []byte
+	file_model_term_query_proto_rawDescOnce sync.Once
+	file_model_term_query_proto_rawDescData []byte
 )
 
-func file_term_query_proto_rawDescGZIP() []byte {
-	file_term_query_proto_rawDescOnce.Do(func() {
-		file_term_query_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_term_query_proto_rawDesc), len(file_term_query_proto_rawDesc)))
+func file_model_term_query_proto_rawDescGZIP() []byte {
+	file_model_term_query_proto_rawDescOnce.Do(func() {
+		file_model_term_query_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_model_term_query_proto_rawDesc), len(file_model_term_query_proto_rawDesc)))
 	})
-	return file_term_query_proto_rawDescData
+	return file_model_term_query_proto_rawDescData
 }
 
-var file_term_query_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_term_query_proto_goTypes = []any{
+var file_model_term_query_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_model_term_query_proto_goTypes = []any{
 	(*TermQuery)(nil), // 0: model.TermQuery
 	(*Keyword)(nil),   // 1: model.Keyword
 }
-var file_term_query_proto_depIdxs = []int32{
+var file_model_term_query_proto_depIdxs = []int32{
 	1, // 0: model.TermQuery.Keyword:type_name -> model.Keyword
 	0, // 1: model.TermQuery.Must:type_name -> model.TermQuery
 	0, // 2: model.TermQuery.Should:type_name -> model.TermQuery
@@ -119,27 +119,27 @@ var file_term_query_proto_depIdxs = []int32{
 	0, // [0:3] is the sub-list for field type_name
 }
 
-func init() { file_term_query_proto_init() }
-func file_term_query_proto_init() {
-	if File_term_query_proto != nil {
+func init() { file_model_term_query_proto_init() }
+func file_model_term_query_proto_init() {
+	if File_model_term_query_proto != nil {
 		return
 	}
-	file_document_proto_init()
+	file_model_document_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_term_query_proto_rawDesc), len(file_term_query_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_model_term_query_proto_rawDesc), len(file_model_term_query_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   1,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
-		GoTypes:           file_term_query_proto_goTypes,
-		DependencyIndexes: file_term_query_proto_depIdxs,
-		MessageInfos:      file_term_query_proto_msgTypes,
+		GoTypes:           file_model_term_query_proto_goTypes,
+		DependencyIndexes: file_model_term_query_proto_depIdxs,
+		MessageInfos:      file_model_term_query_proto_msgTypes,
 	}.Build()
-	File_term_query_proto = out.File
-	file_term_query_proto_goTypes = nil
-	file_term_query_proto_depIdxs = nil
+	File_model_term_query_proto = out.File
+	file_model_term_query_proto_goTypes = nil
+	file_model_term_query_proto_depIdxs = nil
 }

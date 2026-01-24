@@ -10,7 +10,7 @@ import (
 	"golang.org/x/time/rate"
 )
 
-// ServiceHubInterface 服务注册中心要实现的接口
+// ServiceHubInterface 服务注册中心要实现的接口, 代理通过继承实现该接口
 type ServiceHubInterface interface {
 	Register(service string, endpoint string, leaseID etcdv3.LeaseID) (etcdv3.LeaseID, error) // 注册服务
 	Unregister(service string, endpoint string) error                                         // 注销服务

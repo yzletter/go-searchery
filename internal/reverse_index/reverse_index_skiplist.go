@@ -38,6 +38,23 @@ func NewSkipListReverseIndex(DocumentNumEstimate int) *SkipListReverseIndex {
 
 // Add 添加倒排索引
 func (index *SkipListReverseIndex) Add(document *model.Document) {
+	//for _, keyword := range document.Keywords {
+	//	key := keyword.ToString()
+	//	lock := index.getLock(key)
+	//	lock.Lock() //准备修改倒排链，加写锁
+	//	sklValue := SkipListNodeValue{document.DocID, document.BitsFeature}
+	//	if value, exists := index.table.Get(key); exists {
+	//		list := value.(*skiplist.SkipList)
+	//		list.Set(document.IndexID, sklValue) //IntId作为SkipList的key，而value里则包含了业务侧的文档id和BitsFeature
+	//	} else {
+	//		list := skiplist.New(skiplist.Uint64)
+	//		list.Set(document.IndexID, sklValue)
+	//		index.table.Set(key, list)
+	//	}
+	//	// util.Log.Printf("add key %s value %d to reverse index\n", key, DocId)
+	//	lock.Unlock()
+	//}
+
 	// 获取文档关键词
 	keywords := document.Keywords
 
@@ -50,7 +67,7 @@ func (index *SkipListReverseIndex) Add(document *model.Document) {
 		lock.Lock()
 
 		// 要插入的跳表节点 Value
-		nodeValue := &SkipListNodeValue{DocID: document.DocID, DocFeature: document.BitsFeature}
+		nodeValue := SkipListNodeValue{DocID: document.DocID, DocFeature: document.BitsFeature}
 
 		if value, exist := index.table.Get(key); !exist { // 不存在当前 Keyword 对应链表
 			// 新建一条跳表
@@ -88,19 +105,18 @@ func (index *SkipListReverseIndex) Del(IndexID uint64, keyword *model.Keyword) {
 
 // Search 搜索, 返回文档的 DocID 即业务 ID
 func (index *SkipListReverseIndex) Search(query *model.TermQuery, onFlag uint64, offFlag uint64, orFlags []uint64) []string {
-	// 搜索
-	list := index.search(query, onFlag, offFlag, orFlags)
-
-	// 把结果转为 []string
-	res := make([]string, 0, list.Len())
-	node := list.Front()
+	result := index.search(query, onFlag, offFlag, orFlags)
+	if result == nil {
+		return nil
+	}
+	arr := make([]string, 0, result.Len())
+	node := result.Front()
 	for node != nil {
-		slnv, _ := node.Value.(SkipListNodeValue)
-		res = append(res, slnv.DocID)
+		skv, _ := node.Value.(SkipListNodeValue)
+		arr = append(arr, skv.DocID)
 		node = node.Next()
 	}
-
-	return res
+	return arr
 }
 
 // 根据 keyword 哈希分配一把锁，操作相同 keyword 不会产生冲突
@@ -138,7 +154,6 @@ func (index *SkipListReverseIndex) search(query *model.TermQuery, onFlag uint64,
 
 		// 获取倒排链
 		if value, exist := index.table.Get(keyword); exist {
-
 			// 倒排链存在
 			list := value.(*skiplist.SkipList)
 			res := skiplist.New(skiplist.Uint64) // 答案
@@ -150,13 +165,12 @@ func (index *SkipListReverseIndex) search(query *model.TermQuery, onFlag uint64,
 				slnv := node.Value.(SkipListNodeValue)
 				if indexID > 0 && index.filterByDocFeature(slnv.DocFeature, onFlag, offFlag, orFlags) {
 					// 满足条件, 记录答案
-					res.Set(indexID, node)
+					res.Set(indexID, slnv)
 				}
 				node = node.Next()
 			}
 			return res
 		}
-		return nil
 	} else if len(query.Must) > 0 {
 		// 对每个 Must 进行 search 后求交集
 		lists := make([]*skiplist.SkipList, 0, len(query.Must))

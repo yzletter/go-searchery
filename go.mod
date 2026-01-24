@@ -1,5 +1,4 @@
 module github.com/yzletter/go-searchery
-
 go 1.25.3
 
 require (

@@ -2,14 +2,20 @@ syntax = "proto3";
 
 package model;
 
-option go_package = ".;model";
+option go_package = "github.com/yzletter/go-searchery/model;model";
 
-import "document.proto";
+import "model/document.proto";
 
 message TermQuery {
-  Keyword Keyword = 1;   // Keyword 类型引用自 document.proto
+  model.Keyword Keyword = 1;   // Keyword 类型引用自 document.proto
   repeated TermQuery Must = 2;
   repeated TermQuery Should = 3;
 }
 
-// protoc --go_out=./model --proto_path=./model term_query.proto
+/*
+  protoc \
+  -I .  \
+  model/term_query.proto \
+  --go_out=./ \
+  --go_opt=paths=source_relative
+ */

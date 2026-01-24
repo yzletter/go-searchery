@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.11
 // 	protoc        v6.33.2
-// source: document.proto
+// source: model/document.proto
 
 package model
 
@@ -32,7 +32,7 @@ type Keyword struct {
 
 func (x *Keyword) Reset() {
 	*x = Keyword{}
-	mi := &file_document_proto_msgTypes[0]
+	mi := &file_model_document_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -44,7 +44,7 @@ func (x *Keyword) String() string {
 func (*Keyword) ProtoMessage() {}
 
 func (x *Keyword) ProtoReflect() protoreflect.Message {
-	mi := &file_document_proto_msgTypes[0]
+	mi := &file_model_document_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -57,7 +57,7 @@ func (x *Keyword) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Keyword.ProtoReflect.Descriptor instead.
 func (*Keyword) Descriptor() ([]byte, []int) {
-	return file_document_proto_rawDescGZIP(), []int{0}
+	return file_model_document_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *Keyword) GetField() string {
@@ -87,7 +87,7 @@ type Document struct {
 
 func (x *Document) Reset() {
 	*x = Document{}
-	mi := &file_document_proto_msgTypes[1]
+	mi := &file_model_document_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -99,7 +99,7 @@ func (x *Document) String() string {
 func (*Document) ProtoMessage() {}
 
 func (x *Document) ProtoReflect() protoreflect.Message {
-	mi := &file_document_proto_msgTypes[1]
+	mi := &file_model_document_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -112,7 +112,7 @@ func (x *Document) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Document.ProtoReflect.Descriptor instead.
 func (*Document) Descriptor() ([]byte, []int) {
-	return file_document_proto_rawDescGZIP(), []int{1}
+	return file_model_document_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *Document) GetIndexID() uint64 {
@@ -150,11 +150,11 @@ func (x *Document) GetBytes() []byte {
 	return nil
 }
 
-var File_document_proto protoreflect.FileDescriptor
+var File_model_document_proto protoreflect.FileDescriptor
 
-const file_document_proto_rawDesc = "" +
+const file_model_document_proto_rawDesc = "" +
 	"\n" +
-	"\x0edocument.proto\x12\x05model\"3\n" +
+	"\x14model/document.proto\x12\x05model\"3\n" +
 	"\aKeyword\x12\x14\n" +
 	"\x05Field\x18\x01 \x01(\tR\x05Field\x12\x12\n" +
 	"\x04Word\x18\x02 \x01(\tR\x04Word\"\x9e\x01\n" +
@@ -163,26 +163,26 @@ const file_document_proto_rawDesc = "" +
 	"\x05DocID\x18\x02 \x01(\tR\x05DocID\x12 \n" +
 	"\vBitsFeature\x18\x03 \x01(\x04R\vBitsFeature\x12*\n" +
 	"\bKeywords\x18\x04 \x03(\v2\x0e.model.KeywordR\bKeywords\x12\x14\n" +
-	"\x05Bytes\x18\x05 \x01(\fR\x05BytesB\tZ\a.;modelb\x06proto3"
+	"\x05Bytes\x18\x05 \x01(\fR\x05BytesB.Z,github.com/yzletter/go-searchery/model;modelb\x06proto3"
 
 var (
-	file_document_proto_rawDescOnce sync.Once
-	file_document_proto_rawDescData []byte
+	file_model_document_proto_rawDescOnce sync.Once
+	file_model_document_proto_rawDescData []byte
 )
 
-func file_document_proto_rawDescGZIP() []byte {
-	file_document_proto_rawDescOnce.Do(func() {
-		file_document_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_document_proto_rawDesc), len(file_document_proto_rawDesc)))
+func file_model_document_proto_rawDescGZIP() []byte {
+	file_model_document_proto_rawDescOnce.Do(func() {
+		file_model_document_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_model_document_proto_rawDesc), len(file_model_document_proto_rawDesc)))
 	})
-	return file_document_proto_rawDescData
+	return file_model_document_proto_rawDescData
 }
 
-var file_document_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_document_proto_goTypes = []any{
+var file_model_document_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_model_document_proto_goTypes = []any{
 	(*Keyword)(nil),  // 0: model.Keyword
 	(*Document)(nil), // 1: model.Document
 }
-var file_document_proto_depIdxs = []int32{
+var file_model_document_proto_depIdxs = []int32{
 	0, // 0: model.Document.Keywords:type_name -> model.Keyword
 	1, // [1:1] is the sub-list for method output_type
 	1, // [1:1] is the sub-list for method input_type
@@ -191,26 +191,26 @@ var file_document_proto_depIdxs = []int32{
 	0, // [0:1] is the sub-list for field type_name
 }
 
-func init() { file_document_proto_init() }
-func file_document_proto_init() {
-	if File_document_proto != nil {
+func init() { file_model_document_proto_init() }
+func file_model_document_proto_init() {
+	if File_model_document_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_document_proto_rawDesc), len(file_document_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_model_document_proto_rawDesc), len(file_model_document_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
-		GoTypes:           file_document_proto_goTypes,
-		DependencyIndexes: file_document_proto_depIdxs,
-		MessageInfos:      file_document_proto_msgTypes,
+		GoTypes:           file_model_document_proto_goTypes,
+		DependencyIndexes: file_model_document_proto_depIdxs,
+		MessageInfos:      file_model_document_proto_msgTypes,
 	}.Build()
-	File_document_proto = out.File
-	file_document_proto_goTypes = nil
-	file_document_proto_depIdxs = nil
+	File_model_document_proto = out.File
+	file_model_document_proto_goTypes = nil
+	file_model_document_proto_depIdxs = nil
 }
