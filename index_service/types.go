@@ -10,3 +10,7 @@ type IndexerInterface interface {
 	Count() int
 	Close() error
 }
+
+type LoadBalancer interface {
+	Take([]string) string
+}

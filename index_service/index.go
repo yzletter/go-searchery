@@ -1,4 +1,4 @@
-package single_index
+package index_service
 
 import (
 	"strings"

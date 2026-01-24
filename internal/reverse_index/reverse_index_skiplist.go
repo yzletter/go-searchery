@@ -237,7 +237,6 @@ func intersectionOfSkipList(lists ...*skiplist.SkipList) *skiplist.SkipList {
 				}
 			}
 		}
-
 	}
 }
 
