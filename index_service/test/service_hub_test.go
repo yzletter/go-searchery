@@ -8,7 +8,7 @@ import (
 )
 
 var (
-	etcdServers = []string{"localhost:2379"}
+	etcdServers = []string{"127.0.0.1:2379"}
 	serviceName = "test_service"
 )
 
